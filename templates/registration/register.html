@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Регистрация{% endblock %}
+
+{% block content %}
+<h1>Регистрация</h1>
+<form method="post" style="max-width: 340px;">
+    {% csrf_token %}
+    {% for field in form %}
+    <p style="margin-bottom: 18px;">
+        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}
+        {% if field.errors %}
+        <span style="color: #c2410c; font-size: 0.875rem; display: block; margin-top: 4px;">{{ field.errors.0 }}</span>
+        {% endif %}
+        {% if field.help_text %}
+        <span style="color: var(--text-muted); font-size: 0.85rem; display: block; margin-top: 4px;">{{ field.help_text }}</span>
+        {% endif %}
+    </p>
+    {% endfor %}
+    <button type="submit" class="btn">Зарегистрироваться</button>
+</form>
+<p class="subtitle" style="margin-top: 24px;">
+    Уже есть аккаунт? <a href="{% url 'login' %}" class="link">Войти</a>
+</p>
+{% endblock %}

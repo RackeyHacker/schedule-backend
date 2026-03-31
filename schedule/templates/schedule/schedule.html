@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Расписание — {{ group.name }}{% endblock %}
+
+{% block content %}
+<h1>Расписание группы {{ group.name }}</h1>
+<p class="subtitle"><a href="{% url 'index' %}" class="link">← Назад к списку групп</a></p>
+
+{% if entries %}
+<table>
+    <thead>
+        <tr>
+            <th>День</th>
+            <th>Время</th>
+            <th>Предмет</th>
+            <th>Преподаватель</th>
+            <th>Аудитория</th>
+            <th>Неделя</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for entry in entries %}
+        <tr>
+            <td>{{ entry.get_day_of_week_display }}</td>
+            <td>{{ entry.time_slot.start_time|time:"H:i" }}–{{ entry.time_slot.end_time|time:"H:i" }}</td>
+            <td>{{ entry.subject }}</td>
+            <td>{{ entry.teacher }}</td>
+            <td>{{ entry.room }}</td>
+            <td>{% if entry.week_type == 'a' %}Всегда{% elif entry.week_type == '1' %}Нечётная{% else %}Чётная{% endif %}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>Расписание для группы {{ group.name }} пока не заполнено.</p>
+{% endif %}
+{% endblock %}

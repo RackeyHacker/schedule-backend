@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Вход{% endblock %}
+
+{% block content %}
+<h1>Вход</h1>
+{% if form.errors %}
+<p class="subtitle" style="color: #c2410c;">Неверный логин или пароль.</p>
+{% endif %}
+<form method="post" style="max-width: 340px;">
+    {% csrf_token %}
+    <p style="margin-bottom: 18px;">
+        <label for="id_username">Логин</label>
+        <input type="text" name="username" id="id_username" required class="form-input" placeholder="Введите логин">
+    </p>
+    <p style="margin-bottom: 22px;">
+        <label for="id_password">Пароль</label>
+        <input type="password" name="password" id="id_password" required class="form-input" placeholder="Введите пароль">
+    </p>
+    <button type="submit" class="btn">Войти</button>
+</form>
+<p class="subtitle" style="margin-top: 24px;">
+    Нет аккаунта? <a href="{% url 'register' %}" class="link">Регистрация</a>
+</p>
+{% endblock %}

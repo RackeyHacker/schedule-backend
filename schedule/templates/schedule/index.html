@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Расписание — Выбор группы{% endblock %}
+
+{% block content %}
+{% if user.is_authenticated %}
+<h1>Расписание занятий</h1>
+<p class="subtitle">Выберите группу для просмотра расписания</p>
+
+{% if groups %}
+<ul class="group-list">
+    {% for group in groups %}
+    <li>
+        <a href="{% url 'schedule' group.id %}">{{ group.name }} — {{ group.course }} курс</a>
+    </li>
+    {% endfor %}
+</ul>
+{% else %}
+<div class="empty-state">
+    <p>Группы пока не добавлены. Заполните базу данных через админ-панель, чтобы увидеть расписание.</p>
+    <a href="/admin/" class="btn">Открыть админ-панель</a>
+</div>
+{% endif %}
+{% else %}
+<h1>Расписание занятий</h1>
+<div class="empty-state">
+    <p>Чтобы просматривать расписание, войдите в систему или зарегистрируйтесь.</p>
+    <a href="{% url 'login' %}" class="btn">Войти</a>
+    <a href="{% url 'register' %}" class="btn" style="margin-left: 12px; background: var(--card); color: var(--accent); border: 2px solid var(--accent);">Регистрация</a>
+</div>
+{% endif %}
+{% endblock %}

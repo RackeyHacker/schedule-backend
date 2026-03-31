@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Расписание по дням — {{ group.name }}{% endblock %}
+
+{% block content %}
+<h1>Расписание группы {{ group.name }} (по дням)</h1>
+<p class="subtitle"><a href="{% url 'index' %}" class="link">← Назад к списку групп</a> | <a href="{% url 'schedule' group.id %}" class="link">Список</a></p>
+
+{% for day_label, day_entries in schedule_data %}
+<h2>{{ day_label }}</h2>
+{% if day_entries %}
+<table>
+    <thead>
+        <tr>
+            <th>Время</th>
+            <th>Предмет</th>
+            <th>Преподаватель</th>
+            <th>Аудитория</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for entry in day_entries %}
+        <tr>
+            <td>{{ entry.time_slot.start_time|time:"H:i" }}–{{ entry.time_slot.end_time|time:"H:i" }}</td>
+            <td>{{ entry.subject }}</td>
+            <td>{{ entry.teacher }}</td>
+            <td>{{ entry.room }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>Нет занятий.</p>
+{% endif %}
+{% endfor %}
+{% endblock %}
